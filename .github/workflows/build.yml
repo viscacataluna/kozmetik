@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip cosmeticmod.zip
+      - run: sed -i 's/RenderLayer.getEntityCutoutNoCull(WHITE)/net.minecraft.client.render.RenderLayers.entityCutoutNoCull(WHITE)/' cosmeticmod/src/main/java/com/cosmeticmod/CosmeticFeatureRenderer.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
